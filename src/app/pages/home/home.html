@@ -1,0 +1,317 @@
+<div class="home-page">
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" [class.scrolled]="isScrolled()" id="main-navbar">
+    <div class="container navbar-inner">
+      <a routerLink="/" class="brand-logo" id="navbar-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="url(#navLogoGrad)"/>
+          <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="navLogoGrad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#667eea"/>
+              <stop offset="1" stop-color="#764ba2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">TechJob</span>
+      </a>
+
+      <nav class="nav-links" [class.open]="mobileMenuOpen()" id="main-nav">
+        <a routerLink="/" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#jobs" class="nav-link">Jobs</a>
+        <a href="#" class="nav-link">Companies</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a routerLink="/login" class="btn btn-ghost" id="nav-login-btn">Sign In</a>
+        <a routerLink="/register" class="btn btn-primary btn-sm" id="nav-register-btn">Get Started</a>
+      </div>
+
+      <button class="mobile-toggle" (click)="toggleMobileMenu()" id="mobile-menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="hero-section">
+      <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Over 12,000+ jobs available now</span>
+        </div>
+        <h1 class="hero-title">
+          Find Your Dream <br/>
+          <span class="text-gradient">Tech Career</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover opportunities at world-class companies. From startups to Fortune 500,
+          find the role that matches your skills and ambitions.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="search-bar" id="hero-search">
+          <div class="search-field">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" placeholder="Job title, keyword, or company" id="search-job-input" />
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-field">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <input type="text" placeholder="City, state, or remote" id="search-location-input" />
+          </div>
+          <button class="btn btn-primary search-btn" id="search-submit-btn">
+            Search Jobs
+          </button>
+        </div>
+
+        <div class="hero-tags">
+          <span class="hero-tag-label">Popular:</span>
+          <a href="#" class="hero-tag">React Developer</a>
+          <a href="#" class="hero-tag">Machine Learning</a>
+          <a href="#" class="hero-tag">Product Designer</a>
+          <a href="#" class="hero-tag">DevOps</a>
+        </div>
+
+        <!-- Trusted Companies -->
+        <div class="trusted-bar">
+          <span class="trusted-label">Trusted by teams at</span>
+          <div class="trusted-logos">
+            <span class="trusted-logo">Google</span>
+            <span class="trusted-logo">Meta</span>
+            <span class="trusted-logo">Apple</span>
+            <span class="trusted-logo">Amazon</span>
+            <span class="trusted-logo">Microsoft</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== STATS SECTION ========== -->
+    <section class="stats-section" id="stats-section">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <span class="stat-value text-gradient">{{ jobCount() | number }}+</span>
+          <span class="stat-name">Active Jobs</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value text-gradient">{{ companyCount() | number }}+</span>
+          <span class="stat-name">Companies Hiring</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value text-gradient">{{ userCount() | number }}+</span>
+          <span class="stat-name">Job Seekers</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value text-gradient">{{ hireRate() }}%</span>
+          <span class="stat-name">Satisfaction Rate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CATEGORIES SECTION ========== -->
+    <section class="categories-section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Browse by Category</span>
+          <h2 class="section-title">Explore Top <span class="text-gradient">Job Categories</span></h2>
+          <p class="section-subtitle">Find the perfect role in your area of expertise</p>
+        </div>
+
+        <div class="categories-grid">
+          @for (cat of categories; track cat.name) {
+            <div class="category-card" id="category-{{ cat.icon }}">
+              <div class="category-icon" [style.background]="'rgba(' + (cat.color === '#667eea' ? '102,126,234' : cat.color === '#f093fb' ? '240,147,251' : cat.color === '#00d4ff' ? '0,212,255' : cat.color === '#00c897' ? '0,200,151' : cat.color === '#ff8a50' ? '255,138,80' : '255,77,106') + ',0.12)'">
+                @switch (cat.icon) {
+                  @case ('code') {
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="cat.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                  }
+                  @case ('design') {
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="cat.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+                    </svg>
+                  }
+                  @case ('data') {
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="cat.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                  }
+                  @case ('cloud') {
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="cat.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                    </svg>
+                  }
+                  @case ('product') {
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="cat.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                  }
+                  @case ('security') {
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="cat.color" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                  }
+                }
+              </div>
+              <h3 class="category-name">{{ cat.name }}</h3>
+              <span class="category-count">{{ cat.count }} jobs</span>
+              <div class="category-arrow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED JOBS SECTION ========== -->
+    <section class="jobs-section" id="jobs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Featured Opportunities</span>
+          <h2 class="section-title">Latest <span class="text-gradient">Job Openings</span></h2>
+          <p class="section-subtitle">Handpicked opportunities from top tech companies</p>
+        </div>
+
+        <div class="jobs-grid">
+          @for (job of featuredJobs; track job.title) {
+            <div class="job-card" id="job-{{ job.company.toLowerCase() }}">
+              <div class="job-card-header">
+                <div class="job-logo" [style.background]="job.logoColor + '18'" [style.color]="job.logoColor">
+                  {{ job.logo }}
+                </div>
+                <div class="job-meta">
+                  <span class="job-company">{{ job.company }}</span>
+                  <span class="job-posted">{{ job.posted }}</span>
+                </div>
+              </div>
+              <h3 class="job-title">{{ job.title }}</h3>
+              <div class="job-details">
+                <span class="job-detail">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  {{ job.location }}
+                </span>
+                <span class="job-detail">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                  {{ job.type }}
+                </span>
+              </div>
+              <div class="job-salary">{{ job.salary }}</div>
+              <div class="job-tags">
+                @for (tag of job.tags; track tag) {
+                  <span class="job-tag">{{ tag }}</span>
+                }
+              </div>
+              <button class="btn btn-outline btn-full job-apply-btn">Apply Now</button>
+            </div>
+          }
+        </div>
+
+        <div class="jobs-cta">
+          <a routerLink="/register" class="btn btn-primary btn-lg" id="view-all-jobs-btn">
+            View All Jobs
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA SECTION ========== -->
+    <section class="cta-section" id="cta-section">
+      <div class="cta-bg">
+        <div class="cta-orb cta-orb-1"></div>
+        <div class="cta-orb cta-orb-2"></div>
+      </div>
+      <div class="container cta-content">
+        <h2 class="cta-title">Ready to Launch Your <span class="text-gradient">Tech Career?</span></h2>
+        <p class="cta-subtitle">Join thousands of professionals who found their dream role through TechJob. It's free and takes less than 2 minutes.</p>
+        <div class="cta-actions">
+          <a routerLink="/register" class="btn btn-primary btn-lg" id="cta-register-btn">Create Free Account</a>
+          <a routerLink="/login" class="btn btn-outline btn-lg" id="cta-login-btn">Sign In</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a routerLink="/" class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="url(#footLogoGrad)"/>
+            <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="footLogoGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#667eea"/>
+                <stop offset="1" stop-color="#764ba2"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">TechJob</span>
+        </a>
+        <p class="footer-desc">The premier platform connecting tech talent with world-class companies. Find your next opportunity today.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>For Job Seekers</h4>
+        <a href="#">Browse Jobs</a>
+        <a href="#">Companies</a>
+        <a href="#">Salary Guide</a>
+        <a href="#">Career Advice</a>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>For Employers</h4>
+        <a href="#">Post a Job</a>
+        <a href="#">Pricing</a>
+        <a href="#">Talent Search</a>
+        <a href="#">Employer Branding</a>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 TechJob. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+</div>
